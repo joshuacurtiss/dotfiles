@@ -84,6 +84,7 @@ autosquash() {
          $verbose && echo "No commit hash provided. Using diverging commit from default branch."
          hash=$(diverging_commit)
       fi
+      [[ -n $hash ]] && ! yorn "Autosquash commits since ${hash:0:7}?" && return 1
    else
       $verbose && echo "You provided commit hash: $hash"
    fi
@@ -91,6 +92,7 @@ autosquash() {
    if [[ -z $hash ]]; then
       $verbose && echo "Still no hash was found. Using root commit of current branch."
       hash=$(git rev-list --max-parents=0 HEAD)
+      [[ -n $hash ]] && ! yorn "Autosquash commits since ${hash:0:7}?" && return 1
    fi
    [[ -z $hash ]] && echo "No commit hash provided and no root commit found." >&2 && return 1
    # Use short hash for display, unless they provided it as an argument
