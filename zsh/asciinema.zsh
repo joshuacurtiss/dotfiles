@@ -77,15 +77,15 @@ record_remote() {
          break
       fi
    done
-   mkdir -p "$rec_dir"
+   mkdir -p "$rec_dir/cast" "$rec_dir/html"
 
    # Use the subdomain as a short label, unless it's a pdsh host list or an IP address
    local short_label="${label%%.*}"
    [[ "$label" == pdsh-* ]] && short_label="$label"
    [[ "$label" =~ '^([0-9]{1,3}\.){3}[0-9]{1,3}$' ]] && short_label="$label"
    local timestamp=$(date +"%Y-%m-%d-%H-%M-%S")
-   local cast_file="$short_label-$timestamp-$USER.cast"
-   local html_file="$short_label-$timestamp-$USER.html"
+   local cast_file="cast/$short_label-$timestamp-$USER.cast"
+   local html_file="html/$short_label-$timestamp-$USER.html"
 
    local cmd_str
    printf -v cmd_str "%q " "$runner" "$@"
