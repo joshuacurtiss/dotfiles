@@ -142,8 +142,8 @@ write_profile_source_line() {
          # Prompt the user with the multi-select menu
          echo 'Please select the dotfiles you want to install:'
          selected_indices=($(multi_select_menu "${dotfiles[@]}"))
-         # If selection is not empty, always add "brew" first
-         [[ ${#selected_indices[@]} -gt 0 ]] && selected_dotfiles+=(brew)
+         # If selection is not empty, always add "brew" and "util" first
+         [[ ${#selected_indices[@]} -gt 0 ]] && selected_dotfiles+=(brew util)
          for index in "${selected_indices[@]}"; do
             selected_dotfiles+=("${dotfiles[index]}")
          done

@@ -3,6 +3,7 @@ DIR_PATH="${0:a:h}"
 # Prioritize these systems first
 source $DIR_PATH/brew.zsh
 source $DIR_PATH/autoload.zsh
+source $DIR_PATH/util.zsh
 
 # Everything else
 source $DIR_PATH/aliases.zsh
