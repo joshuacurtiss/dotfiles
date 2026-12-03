@@ -72,6 +72,9 @@ function ask() {
 
 # Some formatting helpers
 export bold=$(tput bold)
+export dim=$(tput dim)
+export ul=$(tput smul)
+export rmul=$(tput rmul)
 export red=$(tput setaf 1)
 export green=$(tput setaf 2)
 export norm=$(tput sgr0)
