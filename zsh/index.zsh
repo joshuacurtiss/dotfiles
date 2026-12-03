@@ -15,6 +15,7 @@ source $DIR_PATH/git.zsh
 source $DIR_PATH/history.zsh
 source $DIR_PATH/ls.zsh
 source $DIR_PATH/network.zsh
+source $DIR_PATH/ntfy.zsh
 source $DIR_PATH/nvm.zsh
 source $DIR_PATH/rm.zsh
 source $DIR_PATH/suffix_aliases.zsh
